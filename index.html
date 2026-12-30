@@ -855,6 +855,7 @@
       .about-wrap { grid-template-columns: 1fr; gap: 3rem; }
       .about-right { border-left: none; border-top: 1px solid var(--border); padding-left: 0; padding-top: 2.5rem; }
       .about-portrait { min-height: 0; margin: 1rem 0 1.5rem; }
+      #about { overflow-x: clip; }
       .portrait-img-wrap { width: 320px; max-width: 80%; }
       .about-portrait::before { width: 80%; height: 88%; }
       .social-grid { grid-template-columns: 1fr 1fr; }
@@ -983,7 +984,7 @@
     .chapter-tag::before{content:'';width:26px;height:1px;background:var(--teal);opacity:.7;}
 
     /* Hero Watch-Reel button */
-    .btn-reel{display:inline-flex;align-items:center;gap:.55rem;cursor:none;}
+    .btn-reel{background:transparent;font-family:inherit;display:inline-flex;align-items:center;gap:.55rem;cursor:none;}
     .btn-reel .rp{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;
       border:1px solid currentColor;border-radius:50%;font-size:.5rem;padding-left:2px;}
 
@@ -1145,11 +1146,13 @@
       position: fixed; inset: 0; z-index: 9999;
       background: rgba(6,6,10,0.97);
       display: flex; align-items: center; justify-content: center;
-      opacity: 0; pointer-events: none;
-      transition: opacity 0.3s ease;
+      opacity: 0; visibility: hidden; pointer-events: none;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
     }
+    #lbOverlay, #lbOverlay * { cursor: auto; }
+    #lbOverlay button, #lbOverlay .lb-dot { cursor: pointer; }
     #lbOverlay.lb-open {
-      opacity: 1; pointer-events: all;
+      opacity: 1; visibility: visible; pointer-events: all;
     }
     #lbImg {
       max-width: 88vw; max-height: 82vh;
@@ -1316,7 +1319,7 @@
       -->
 
       <div class="pi" data-lb="0">
-       <img class="pi-bg" src="assets/CDS Youtube Banner 1.png" alt="Aerial perspective" loading="lazy"
+       <img class="pi-bg" src="assets/cds-banner.jpg" alt="Aerial perspective" loading="lazy"
        style="width:100%;height:100%;object-fit:cover;">
         <div class="pi-overlay"><div class="pi-info"><h3>Aerial Perspective</h3><span>Drone Photography</span></div></div>
       </div>
@@ -1588,8 +1591,9 @@
       <span class="chapter-tag" style="justify-content:center;">Stay in the Loop</span>
       <h2>New films, first.</h2>
       <p>Occasional dispatches when a new cinematic drone film or photo series drops. No noise &mdash; just the work.</p>
-      <!-- ✏️ Replace YOUR_FORM_ID with your Formspree endpoint -->
-      <form class="nl-form" id="nlForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+      <!-- Sign-ups go to the same Formspree inbox as the contact form, marked by subject -->
+      <form class="nl-form" id="nlForm" action="https://formspree.io/f/xrevrgwg" method="POST">
+        <input type="hidden" name="_subject" value="Newsletter sign-up - Cine Drift Studios">
         <input type="email" name="email" placeholder="your@email.com" aria-label="Email address" required>
         <button type="submit">Subscribe</button>
       </form>
@@ -1964,12 +1968,12 @@
       //       https://cinedriftstudios.com/*   and   https://sree-sankar-s.github.io/*
       // 3) Paste the key below. The handle is already set.
       const YT_API_KEY = "AIzaSyCZd7Jyr2eeOUmyeolQR8NYjn0bv_OmMPg";                         // <-- paste your restricted key
-      const YT_CHANNEL_HANDLE = "@CineDriftStudios";  // your @handle (no @)
+      const YT_CHANNEL_HANDLE = "@CineDriftStudios";  // your @handle (with the @)
       const YT_CHANNEL_ID = "";                      // optional: a UC... id (skips handle lookup)
       const YT_MAX = 6;
 
       const grid=document.getElementById('ytGrid'); if(!grid)return;
-      const channelUrl='https://www.youtube.com/@'+YT_CHANNEL_HANDLE;
+      const channelUrl='https://www.youtube.com/'+YT_CHANNEL_HANDLE;
       const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
       const fallback=msg=>{grid.innerHTML='<div class="yt-fallback">'+msg+'</div>';};
 
@@ -2049,6 +2053,19 @@
       }
     });
   </script>
+
+  <!-- ── LIGHTBOX ── -->
+  <div id="lbOverlay">
+    <div id="lbCounter"></div>
+    <button class="lb-arrow" id="lbPrev" aria-label="Previous image">&#8592;</button>
+    <div id="lbWrap">
+      <img id="lbImg" alt="">
+      <div id="lbCaption"></div>
+    </div>
+    <button class="lb-arrow" id="lbNext" aria-label="Next image">&#8594;</button>
+    <button id="lbClose" aria-label="Close viewer">&#10005;</button>
+    <div id="lbDots"></div>
+  </div>
 
   <script>
     // Instagram live feed loader (Behold)
@@ -2176,18 +2193,5 @@
     })();
 
   </script>
-
-  <!-- ── LIGHTBOX ── -->
-  <div id="lbOverlay">
-    <div id="lbCounter"></div>
-    <button class="lb-arrow" id="lbPrev">&#8592;</button>
-    <div id="lbWrap">
-      <img id="lbImg" src="" alt="">
-      <div id="lbCaption"></div>
-    </div>
-    <button class="lb-arrow" id="lbNext">&#8594;</button>
-    <button id="lbClose">&#10005;</button>
-    <div id="lbDots"></div>
-  </div>
 </body>
 </html>
