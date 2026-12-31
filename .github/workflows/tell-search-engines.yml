@@ -1,0 +1,35 @@
+name: Tell search engines
+
+# When a page changes on the live site, this tells Bing and the other search engines
+# that use IndexNow to look again. Google doesn't use it; Google reads sitemap.xml instead.
+on:
+  push:
+    branches: [main]
+    paths: ['**.html', 'sitemap.xml', '.github/workflows/tell-search-engines.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tell:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Send the list of pages
+        run: |
+          KEY=$(ls | grep -E '^[0-9a-f]{32}\.txt$' | head -1 | cut -d. -f1)
+          for i in $(seq 1 20); do
+            [ "$(curl -fsS "https://cinedriftstudios.com/$KEY.txt" || true)" = "$KEY" ] && break
+            sleep 15
+          done
+          sleep 30
+          python3 - "$KEY" > body.json <<'PY'
+          import json, re, sys
+          urls = re.findall(r'<url><loc>(.*?)</loc>', open('sitemap.xml').read())
+          print(json.dumps({'host': 'cinedriftstudios.com', 'key': sys.argv[1], 'urlList': urls}))
+          PY
+          code=$(curl -sS -o answer.txt -w '%{http_code}' -H 'Content-Type: application/json; charset=utf-8' --data @body.json https://api.indexnow.org/indexnow)
+          echo "Answer: $code"; cat answer.txt
+          [ "$code" = 200 ] || [ "$code" = 202 ]
