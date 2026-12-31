@@ -21,16 +21,16 @@ const FILMS={
   about:['Rain on the tarmac and headlights coming the other way.','A short street film about what light does to a wet road at night.']}};
 const url=k=>FILMS[k].slug?`films/${FILMS[k].slug}/`:FILMS[k].short?`https://www.youtube.com/shorts/${FILMS[k].id}`:`https://www.youtube.com/watch?v=${FILMS[k].id}`;
 const ytUrl=k=>FILMS[k].short?`https://www.youtube.com/shorts/${FILMS[k].id}`:`https://www.youtube.com/watch?v=${FILMS[k].id}`;
-// the opening films, in order. a: shape of the picture, c: the glow it throws on the room
+// the opening films, in order. a: shape of the picture, c: the glow it throws on the room, uhd: has a 4K picture for big screens
 const V=[
-{k:'road',a:16/9,c:'#4a3414',h:'Wet road, night',p:'Rain on the tarmac and headlights coming the other way.'},
+{k:'railway',a:16/9,uhd:1,c:'#4f6a24',h:'Miniature railway',p:'A tiny train in the trees at Watford, followed from straight above.'},
 {k:'cassiobury',a:9/16,c:'#8e6a1e',h:'Golden hour',p:'The last hour of sun over the trees in Cassiobury Park.'},
-{k:'railway',a:16/9,c:'#67612b',h:'Miniature railway',p:'A tiny train in the trees at Watford, followed from straight above.'},
-{k:'canal',a:9/16,c:'#2c5a34',h:'Narrowboats',p:'Boats tied up along a still, green canal at Rickmansworth Aquadrome.'},
 {k:'fireworks',a:16/9,c:'#4a1f18',h:'Fireworks',p:'The Cassiobury display, filmed from the crowd.'},
-{k:'lakes',a:.7,c:'#8a5a44',h:'Sunset over the lakes',p:'Water holding on to the light after the sun has gone.'},
+{k:'canal',a:9/16,c:'#2c5a34',h:'Narrowboats',p:'Boats tied up along a still, green canal at Rickmansworth Aquadrome.'},
 {k:'tree',a:16/9,c:'#33433f',h:'Christmas lights',p:"Watford's big tree and the streets around it, after dark."},
-{k:'watford',a:16/9,c:'#5b564a',h:'Exploring Watford',p:'The town from above, in under two minutes.'}],N=V.length;
+{k:'lakes',a:.7,c:'#8a5a44',h:'Sunset over the lakes',p:'Water holding on to the light after the sun has gone.'},
+{k:'watford',a:16/9,c:'#5b564a',h:'Exploring Watford',p:'The town from above, in under two minutes.'},
+{k:'road',a:16/9,c:'#4a3414',h:'Wet road, night',p:'Rain on the tarmac and headlights coming the other way.'}],N=V.length;
 const PH=[['watford',1.6],['oxford',1.1],['lakes',1.9],['railway',1.6],['tree',1.3],['cassiobury',1.7],['fireworks',1.6],['canal',1.2],['road',1.8],['concert',1.5]];
 // newest Instagram posts on the day the page was built; the live site replaces them with the current ones
 const POSTS=[

@@ -1,9 +1,9 @@
 const root=document.documentElement,hd=$('header'),show=$('#show'),filmsEl=$('#films'),scr=$('#scr'),wipe=$('#wipe'),bars=$$('i',wipe);
 bars.forEach((b,i)=>b.style.top=i*20+'%');
 // ---------- films. Pictures load just before they are needed, with lighter ones for phones
-const small=innerWidth<=860;
+const small=innerWidth<=860,big=innerWidth*devicePixelRatio>2400;
 scr.innerHTML=V.map((v,i)=>`<div class="f">${[0,1,2,3,4].map(j=>`<div class="s ${j%2?'r':''}" style="top:${j*20}%"><img alt="" style="top:${-j*99.26}%" decoding="async"></div>`).join('')}</div>`).join('');
-const FE=$$('.f',scr).map(f=>({el:f,s:$$('.s',f)})),CE=$$('.cap'),dot=$('#dot'),amb=$('#amb'),lamp=$('#lamp'),shade=$('#shade'),NL=$$('#nm svg'),need=i=>{const F=FE[i];if(!F||F.on)return;F.on=1;F.s.forEach(z=>z.firstElementChild.src=`img/${V[i].k}${small?'-p':''}.webp`)};
+const FE=$$('.f',scr).map(f=>({el:f,s:$$('.s',f)})),CE=$$('.cap'),dot=$('#dot'),amb=$('#amb'),lamp=$('#lamp'),shade=$('#shade'),NL=$$('#nm svg'),need=i=>{const F=FE[i];if(!F||F.on)return;F.on=1;F.s.forEach(z=>z.firstElementChild.src=`img/${V[i].k}${small?'-p':big&&V[i].uhd?'-4k':''}.webp`)};
 const PO=$$('.ps'),WHO=$('.who'),CH=$$('.ch');
 const RW=$$('.row'),LR=$$('.pr'),ST=$$('.step'),cnt=$('#cnt b');
 // ---------- the sun over Watford, worked out from today's date
