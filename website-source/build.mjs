@@ -3,8 +3,8 @@
 import fs from 'fs';import vm from 'vm';import path from 'path';
 const LAUNCH=process.argv.includes('--launch'),HERE=path.dirname(new URL(import.meta.url).pathname),SITE='https://cinedriftstudios.com/';process.chdir(HERE);
 // Visitor counter: put the Cloudflare Web Analytics token between the quotes to switch it on. Empty means off.
-const COUNTER='';
-const count=()=>LAUNCH&&COUNTER?`<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${COUNTER}"}'></script>`:'';
+const COUNTER='0312f8db83da45f69992c71877179b95';
+const count=()=>LAUNCH&&COUNTER?`<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${COUNTER}"}'></script>`:'';
 const INDEXNOW='3f9f50c189b9eee004ca620764b5f6f2';
 const r=f=>fs.readFileSync(f,'utf8'),cx=vm.createContext({});vm.runInContext(r('data.js')+';globalThis.o={FILMS,V,PH,POSTS,newestFirst,day,url,YT,IG,TT}',cx);
 const {FILMS,V,PH,POSTS,newestFirst,day,url,YT,IG,TT}=cx.o;
@@ -15,7 +15,7 @@ const head=({title,desc,p='',img='img/share.jpg',iw=1200,ih=630,type='website',r
 ${LAUNCH&&index?`<link rel="canonical" href="${SITE}${p}">\n<meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1">`:`<link rel="canonical" href="${SITE}${p}">\n<meta name="robots" content="noindex">`}
 <meta name="author" content="Sree Sankar"><meta name="theme-color" content="#060708">
 <meta property="og:type" content="${type}"><meta property="og:site_name" content="Cine Drift Studios"><meta property="og:locale" content="en_GB"><meta property="og:title" content="${e(title)}"><meta property="og:description" content="${e(desc)}"><meta property="og:url" content="${SITE}${p}"><meta property="og:image" content="${SITE}${img}"><meta property="og:image:width" content="${iw}"><meta property="og:image:height" content="${ih}"><meta property="og:image:alt" content="${e(title)}"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="${root}img/favicon-48.png" sizes="48x48"><link rel="icon" href="${root}favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="${root}apple-touch-icon.png"><link rel="manifest" href="${root}site.webmanifest">
+<link rel="icon" href="${root}favicon.ico" sizes="48x48"><link rel="icon" href="${root}img/icon-192.png" type="image/png" sizes="192x192"><link rel="icon" href="${root}favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="${root}apple-touch-icon.png"><link rel="manifest" href="${root}site.webmanifest">
 ${data?ld(data):''}`;
 const sheets=(root,css)=>`<link rel="preload" href="${root}fonts/mona.woff2" as="font" type="font/woff2" crossorigin>\n`+css.map(c=>`<link rel="stylesheet" href="${root}${c}">`).join('\n');
 const STUDIO={'@type':'ProfessionalService','@id':SITE+'#studio',name:'Cine Drift Studios',alternateName:['Cinedrift Studios','CineDriftStudios'],url:SITE,slogan:'Capture. Create. Drift.',description:'Drone films, street films and 3D prints, made in Watford by Sree Sankar.',image:SITE+'img/share.jpg',logo:SITE+'img/icon-512.png',address:{'@type':'PostalAddress',addressLocality:'Watford',addressRegion:'Hertfordshire',addressCountry:'GB'},areaServed:['Watford','Hertfordshire','London'].map(name=>({'@type':'Place',name})),founder:{'@type':'Person','@id':SITE+'#sree',name:'Sree Sankar',jobTitle:'Founder',image:SITE+'img/sree.jpg'},sameAs:[IG,YT,TT],knowsAbout:['Drone filming','Aerial photography','Street films','Video editing','3D printing']};
