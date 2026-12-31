@@ -3,7 +3,7 @@ import re,os,glob,shutil,sys,json
 src='/home/claude/options/layers';out=sys.argv[1];live='live' in sys.argv[2:]
 shutil.rmtree(out,ignore_errors=True);shutil.copytree(src,out,ignore=lambda d,n:[x for x in n if x.startswith('_') or x in('build.sh','build.mjs','stage.js')or(x=='live.js' and not live)]);os.chdir(out)
 t=''.join(open(f).read() for f in glob.glob('**/*.html',recursive=True)+glob.glob('*.js')+glob.glob('*.css')+['site.webmanifest'])
-films='road cassiobury railway canal fireworks lakes tree watford oxford'.split();keep={f'{k}{s}.webp' for k in films for s in('','-p','-m')}|{'switchon-m.webp'};gone=0
+films='road cassiobury railway canal fireworks lakes tree watford oxford'.split();keep={f'{k}{s}.webp' for k in films for s in('','-p','-m')}|{'switchon-m.webp','railway-4k.webp'};gone=0
 for f in os.listdir('img'):
     if f not in t and f not in keep:os.remove('img/'+f);gone+=1
 if not live:
