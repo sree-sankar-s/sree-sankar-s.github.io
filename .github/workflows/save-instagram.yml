@@ -1,0 +1,44 @@
+name: Save Instagram posts
+
+# Runs once a day on the main branch. It can also be started by hand from the Actions tab,
+# and it runs when this file or the script changes on the redesign branch.
+on:
+  schedule:
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+  push:
+    branches: [redesign]
+    paths: ['tools/save-instagram.mjs', '.github/workflows/save-instagram.yml']
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: save-instagram-${{ github.ref }}
+
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Fetch the newest posts
+        run: node tools/save-instagram.mjs
+      - name: Keep them if anything changed
+        id: keep
+        run: |
+          git add feed
+          if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Save newest Instagram posts"
+          git pull --rebase
+          git push
+          echo "saved=yes" >> "$GITHUB_OUTPUT"
+      # A save made by GitHub itself doesn't refresh the website, so ask for it
+      - name: Refresh the live website
+        if: steps.keep.outputs.saved == 'yes' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
