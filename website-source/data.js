@@ -21,9 +21,9 @@ const FILMS={
   about:['Rain on the tarmac and headlights coming the other way.','A short street film about what light does to a wet road at night.']}};
 const url=k=>FILMS[k].slug?`films/${FILMS[k].slug}/`:FILMS[k].short?`https://www.youtube.com/shorts/${FILMS[k].id}`:`https://www.youtube.com/watch?v=${FILMS[k].id}`;
 const ytUrl=k=>FILMS[k].short?`https://www.youtube.com/shorts/${FILMS[k].id}`:`https://www.youtube.com/watch?v=${FILMS[k].id}`;
-// the opening films, in order. a: shape of the picture, c: the glow it throws on the room, uhd: has a 4K picture for big screens
+// the opening films, in order. a: shape of the picture, c: the glow it throws on the room
 const V=[
-{k:'railway',a:16/9,uhd:1,c:'#4f6a24',h:'Miniature railway',p:'A tiny train in the trees at Watford, followed from straight above.'},
+{k:'railway',a:16/9,c:'#4f6a24',h:'Miniature railway',p:'A tiny train in the trees at Watford, followed from straight above.'},
 {k:'cassiobury',a:9/16,c:'#8e6a1e',h:'Golden hour',p:'The last hour of sun over the trees in Cassiobury Park.'},
 {k:'fireworks',a:16/9,c:'#4a1f18',h:'Fireworks',p:'The Cassiobury display, filmed from the crowd.'},
 {k:'canal',a:9/16,c:'#2c5a34',h:'Narrowboats',p:'Boats tied up along a still, green canal at Rickmansworth Aquadrome.'},

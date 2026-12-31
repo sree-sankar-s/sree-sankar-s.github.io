@@ -1,9 +1,10 @@
 const root=document.documentElement,hd=$('header'),show=$('#show'),filmsEl=$('#films'),scr=$('#scr'),wipe=$('#wipe'),bars=$$('i',wipe);
 bars.forEach((b,i)=>b.style.top=i*20+'%');
 // ---------- films. Pictures load just before they are needed, with lighter ones for phones
-const small=innerWidth<=860,big=innerWidth*devicePixelRatio>2400;
+// which version of a full-screen picture suits this screen: p phone, t tall tablet, w wide, x extra-large wide
+const kind=v=>{const r=devicePixelRatio||1,w=innerWidth*r,h=innerHeight*r;if(h>w)return w<=1500&&h<=2950?'p':'t';if(Math.min(innerWidth,innerHeight)<500)return'w';return w<=2650&&h<=(v.a<1?2000:1500)?'w':'x'};
 scr.innerHTML=V.map((v,i)=>`<div class="f">${[0,1,2,3,4].map(j=>`<div class="s ${j%2?'r':''}" style="top:${j*20}%"><img alt="" style="top:${-j*99.26}%" decoding="async"></div>`).join('')}</div>`).join('');
-const FE=$$('.f',scr).map(f=>({el:f,s:$$('.s',f)})),CE=$$('.cap'),dot=$('#dot'),amb=$('#amb'),lamp=$('#lamp'),shade=$('#shade'),NL=$$('#nm svg'),need=i=>{const F=FE[i];if(!F||F.on)return;F.on=1;F.s.forEach(z=>z.firstElementChild.src=`img/${V[i].k}${small?'-p':big&&V[i].uhd?'-4k':''}.webp`)};
+const FE=$$('.f',scr).map(f=>({el:f,s:$$('.s',f)})),CE=$$('.cap'),dot=$('#dot'),amb=$('#amb'),lamp=$('#lamp'),shade=$('#shade'),NL=$$('#nm svg'),need=i=>{const F=FE[i],v=V[i];if(!F)return;const n=kind(v);if(F.on===n||F.on==='x'&&n==='w')return;const first=!F.on;F.on=n;const old=`img/${v.k}${innerHeight>innerWidth?'-p':''}.webp`,set=u=>F.s.forEach(z=>{z.firstElementChild.src=u}),im=new Image();im.src=F.old?old:`full/${v.k}-${n}.avif`;if(first)set(im.src);im.decode().then(()=>{if(F.on===n)set(im.src)},()=>{F.old=1;if(F.on===n)set(old)})};
 const PO=$$('.ps'),WHO=$('.who'),CH=$$('.ch');
 const RW=$$('.row'),LR=$$('.pr'),ST=$$('.step'),cnt=$('#cnt b');
 // ---------- the sun over Watford, worked out from today's date
@@ -36,7 +37,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&hd.classList.contains('menu'
 // ---------- one loop paints everything
 var mob=false;let Q=1,slow=[],W=1,H=1,cur=scrollY,last=0,t0=0,mx=0,my=0,sx=0,sy=0,G=null,on=-1,M={};
 try{G=STAGE.stage($('#c'))}catch(e){root.classList.add('no3')}
-function size(){W=root.clientWidth;H=innerHeight;mob=W<=860;G&&G.size(W,H,devicePixelRatio,Q);const o=e=>{const t=topOf(e);return{t,h:e.offsetHeight}};M={show:o(show),ph:o($('#photos')),pr:o($('#prints')),me:o($('#me')),fo:o($('#follow')),ct:o($('#contact'))};const sl=(id,p)=>{const r=$(id).getBoundingClientRect(),q=$(id).closest(p).getBoundingClientRect();return{x:r.left+r.width/2,y:r.top-q.top+r.height/2,h:Math.min(r.height,r.width*1.05)}};M.s1=sl('#s1','.pin');M.s2=sl('#s2','.pin');M.s3=sl('#s3','section');M.rw=RW.map(r=>r.scrollWidth);M.lr=LR.map(r=>({w:r.scrollWidth,t:topOf(r.parentElement)}))}
+function size(){W=root.clientWidth;H=innerHeight;mob=W<=860;G&&G.size(W,H,devicePixelRatio,Q);FE.forEach((F,i)=>F.on&&need(i));const o=e=>{const t=topOf(e);return{t,h:e.offsetHeight}};M={show:o(show),ph:o($('#photos')),pr:o($('#prints')),me:o($('#me')),fo:o($('#follow')),ct:o($('#contact'))};const sl=(id,p)=>{const r=$(id).getBoundingClientRect(),q=$(id).closest(p).getBoundingClientRect();return{x:r.left+r.width/2,y:r.top-q.top+r.height/2,h:Math.min(r.height,r.width*1.05)}};M.s1=sl('#s1','.pin');M.s2=sl('#s2','.pin');M.s3=sl('#s3','section');M.rw=RW.map(r=>r.scrollWidth);M.lr=LR.map(r=>({w:r.scrollWidth,t:topOf(r.parentElement)}))}
 addEventListener('resize',()=>{size();paint(performance.now(),1)});
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=e.clientX/W-.5;my=e.clientY/H-.5}});
 const out=t=>1-Math.pow(1-t,3),lerpC=(a,b,t)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),A=p(a),B=p(b);return`rgb(${A.map((v,i)=>Math.round(mix(v,B[i],t))).join()})`};
@@ -71,7 +72,7 @@ function paint(t,force){const s=(cur-M.show.t)/H,sm=cur>H*.12;hd.classList.toggl
  {const lt=(cur-M.lr[0].t)/H;if(lt>-1.1&&lt<1.4){const k=ease(clamp((lt+.5)/1.05));LR.forEach((r,i)=>{r.style.transform=mob||calm?'':`translateX(${-(i%2?1-k:k)*Math.max(0,M.lr[i].w-W)}px)`})}}
  if(pr>-1){const g=clamp((pr+.25)/2.7,.012,1),L=Math.min(14,Math.floor(g*14)+1);if(cnt.textContent!=L)cnt.textContent=L;const n=pr<-.35?-1:pr<.75?0:pr<2.1?1:2;ST.forEach((e,i)=>e.classList.toggle('on',i===n))}
  const at=ct>=-.4?'contact':fo>-.4?'follow':pr>-.4?'prints':me>-.4?'me':ph>-.4?'photos':s>1.3?'films':'';$$('.mi').forEach(e=>e.classList.toggle('now',e.dataset.s===at))}
-function frame(t){requestAnimationFrame(frame);if($('dialog[open]')||document.hidden)return;if(!t0)t0=t;const dt=Math.min(60,t-last)||16;last=t;if(G&&Q>.5&&t-t0>2600&&!busy){slow.push(dt);if(slow.length>50){const a=slow.reduce((x,y)=>x+y)/slow.length;slow=[];if(a>26){Q=Math.max(.5,Q*.78);G.size(W,H,devicePixelRatio,Q)}}}cur=calm?scrollY:cur+(scrollY-cur)*(1-Math.exp(-dt/110));if(Math.abs(cur-scrollY)<.3)cur=scrollY;sx+=(mx-sx)*.06;sy+=(my-sy)*.06;paint(t);leanAll();markAt();prog.style.transform=`scaleX(${cur>H*.12?clamp(cur/(root.scrollHeight-H)):0})`}
+function frame(t){requestAnimationFrame(frame);if($('dialog[open]')||document.hidden)return;if(!t0)t0=t;const gap=t-last,dt=Math.min(60,gap)||16;last=t;if(G&&Q>.7&&t-t0>4000&&!busy&&gap<90){slow.push(gap);if(slow.length>90){const a=slow.sort((x,y)=>x-y)[45];slow=[];if(a>27){Q=Math.max(.7,Q*.88);G.size(W,H,devicePixelRatio,Q)}}}cur=calm?scrollY:cur+(scrollY-cur)*(1-Math.exp(-dt/110));if(Math.abs(cur-scrollY)<.3)cur=scrollY;sx+=(mx-sx)*.06;sy+=(my-sy)*.06;paint(t);leanAll();markAt();prog.style.transform=`scaleX(${cur>H*.12?clamp(cur/(root.scrollHeight-H)):0})`}
 // ---------- email sign-up
 $('#mail').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,s=$('.say2',f);if(!LIVE){s.textContent='This is a preview, so nothing was sent.';return}s.textContent='Sending…';try{const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});if(!r.ok)throw 0;f.reset();s.textContent="You're on the list."}catch{s.textContent="That didn't send. Check your connection and try again."}});
 // on the real address, the newest videos and Instagram posts load by themselves
