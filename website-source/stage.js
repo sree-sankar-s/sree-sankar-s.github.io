@@ -64,28 +64,32 @@ void main(){vec3 n=normalize(vN),v=normalize(-vP);float f=clamp(dot(n,v),0.,1.);
  const head=new Group();{const a=new Mesh(new RoundedBoxGeometry(34,30,30,5,4),dark);a.position.y=36;const b=new Mesh(new CylinderGeometry(9,3,14,48),new MeshStandardMaterial({color:'#d2ab6c',roughness:.24,metalness:.95}));b.position.y=14;const tip=new Mesh(new SphereGeometry(4.2,32,20),tipM);tip.position.y=6;head.add(a,b,tip)}tower.add(head);
  const rail=new Mesh(new RoundedBoxGeometry(330,7,7,3,1.6),dark);tower.add(rail);const posts=[-1,1].map(k=>{const p=new Mesh(new RoundedBoxGeometry(9,330,9,3,2),dark);p.position.set(k*160,165,0);tower.add(p);return p});
  // ---- a polished dark floor with a real, softening reflection
- const RT=new WebGLRenderTarget(16,16,{type:HalfFloatType,samples:4}),mc=new PerspectiveCamera(),TM=new Matrix4();
- const F=new Mesh(new PlaneGeometry(7000,7000),new ShaderMaterial({depthWrite:false,uniforms:{t:{value:RT.texture},m:{value:TM},px:{value:new Vector2()},c:{value:new Vector3()},warm:{value:0},bg:{value:BG},far:{value:900}},toneMapped:false,
+ const RT=new WebGLRenderTarget(16,16,{type:HalfFloatType,samples:0}),mc=new PerspectiveCamera(),TM=new Matrix4();
+ const F=new Mesh(new PlaneGeometry(7000,7000),new ShaderMaterial({depthWrite:false,uniforms:{t:{value:RT.texture},m:{value:TM},px:{value:new Vector2()},c:{value:new Vector3()},warm:{value:0},bg:{value:BG},far:{value:900},full:{value:1}},toneMapped:false,
   vertexShader:'uniform mat4 m;varying vec4 q;varying vec3 w;void main(){w=(modelMatrix*vec4(position,1.)).xyz;q=m*vec4(w,1.);gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}',
-  fragmentShader:`uniform sampler2D t;uniform vec2 px;uniform vec3 c,bg;uniform float warm,far;varying vec4 q;varying vec3 w;${NOISE}
-void main(){vec2 u=q.xy/q.w;float d=max(0.,w.z-c.z+34.),k=1.+d*.075;float a=ns(gl_FragCoord.xy)*6.28318;vec3 s=vec3(0.);float W=0.;
- for(int i=0;i<18;i++){float r=sqrt((float(i)+.5)/18.),g=a+float(i)*2.39996;vec2 o=vec2(cos(g),sin(g))*r*k*px*vec2(1.,1.9);float e=exp(-r*r*1.6);s+=min(texture2D(t,u+o).rgb,vec3(1.4))*e;W+=e;}
- s/=W;float dist=length(w.xz-c.xz),fade=exp(-d*.0115);vec3 pool=vec3(.0105,.0125,.0142)*exp(-dist*dist/90000.)+vec3(.055,.0165,.0015)*warm*exp(-dist*dist/26000.);
- vec3 col=bg+pool+s*.34*fade*exp(-dist*dist/160000.);col=mix(col,bg,smoothstep(far*.45,far,dist));gl_FragColor=vec4(col,1.);
+  fragmentShader:`uniform sampler2D t;uniform vec2 px;uniform vec3 c,bg;uniform float warm,far,full;varying vec4 q;varying vec3 w;${NOISE}
+void main(){vec2 u=q.xy/q.w;float dist=length(w.xz-c.xz);if(dist>far){gl_FragColor=vec4(bg,1.);
+ #include <colorspace_fragment>
+ return;}float d=max(0.,w.z-c.z+34.),k=1.+d*.075,K=.34*exp(-d*.0115-dist*dist/160000.);vec3 s=vec3(0.);if(K*full>.004){float a=ns(gl_FragCoord.xy)*6.28318,W=0.;
+ for(int i=0;i<9;i++){float r=sqrt((float(i)+.5)/9.),g=a+float(i)*2.39996;vec2 o=vec2(cos(g),sin(g))*r*k*px*vec2(1.,1.9);float e=exp(-r*r*1.6);s+=min(texture2D(t,u+o).rgb,vec3(1.4))*e;W+=e;}
+ s/=W;}vec3 pool=vec3(.0105,.0125,.0142)*exp(-dist*dist/90000.)+vec3(.055,.0165,.0015)*warm*exp(-dist*dist/26000.);
+ vec3 col=bg+pool+s*K;col=mix(col,bg,smoothstep(far*.45,far,dist));gl_FragColor=vec4(col,1.);
  #include <colorspace_fragment>
  gl_FragColor.rgb+=(ns(gl_FragCoord.xy+7.)-.5)/180.;}`}));F.rotation.x=-Math.PI/2;F.renderOrder=-1;S.add(F);
  // ---- lights
  const K=new SpotLight('#f1f6ff',8.2e5,0,.6,1,2);K.position.set(-420,520,300);K.target.position.set(0,90,0);K.castShadow=true;K.shadow.mapSize.set(2048,2048);K.shadow.camera.near=100;K.shadow.camera.far=1600;K.shadow.bias=-.00025;K.shadow.normalBias=.5;K.shadow.radius=4;S.add(K,K.target);
  const rim=new DirectionalLight('#dbe8ff',1.7);rim.position.set(420,260,-420);S.add(rim);const hand=new PointLight('#e8f1ff',0,900,2);S.add(hand);
- const FOV=24,cam=new PerspectiveCamera(FOV,1,2,5000),tf=Math.tan(FOV*Math.PI/360),v=new Vector3(),A=new Vector3(),B=new Vector3();let W=1,H=1;
+ const FOV=24,cam=new PerspectiveCamera(FOV,1,2,5000),tf=Math.tan(FOV*Math.PI/360),v=new Vector3(),A=new Vector3(),B=new Vector3();let W=1,H=1,lite=false;
  const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mx=(a,b,t)=>a+(b-a)*t,eo=t=>1-Math.pow(1-t,4),cold=new Color('#000'),hot=new Color('#ff6a00'),plain=new Color('#BCC2C5'),warm=new Color('#ff7a10'),clip=new Plane(new Vector3(0,1,0),-.5);
  const BIAS=new Matrix4().set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1);
  // the scene seen from under the floor, drawn small and blurred by the floor itself
  function mirror(){mc.copy(cam,false);mc.matrixAutoUpdate=mc.matrixWorldAutoUpdate=false;const M=new Matrix4().makeScale(1,-1,1);mc.matrixWorld.copy(M).multiply(cam.matrixWorld).multiply(new Matrix4().makeScale(1,-1,1));mc.matrixWorldInverse.copy(mc.matrixWorld).invert();mc.projectionMatrix.copy(cam.projectionMatrix);mc.projectionMatrix.elements[9]*=-1;mc.projectionMatrixInverse.copy(mc.projectionMatrix).invert();
   TM.copy(BIAS).multiply(mc.projectionMatrix).multiply(mc.matrixWorldInverse);F.visible=false;const hv=halo.visible,sh=R.shadowMap.autoUpdate;halo.visible=false;R.shadowMap.autoUpdate=false;R.clippingPlanes=[clip];R.toneMapping=NoToneMapping;R.setRenderTarget(RT);R.clear();R.render(S,mc);R.setRenderTarget(null);R.toneMapping=ACESFilmicToneMapping;R.clippingPlanes=[];R.shadowMap.autoUpdate=sh;halo.visible=hv;F.visible=true}
  return{
+  // slow machines: leave out the reflection first, so the logo itself stays sharp
+  lite(){lite=true;F.material.uniforms.full.value=0},
   // dpr: how fine the screen is. q: 1 normally, a little lower on slow machines. Ordinary screens are drawn larger and scaled down, which smooths every edge
-  size(w,h_,dpr,q=1){W=w;H=h_;const want=dpr<1.5?Math.max(1.5,dpr*1.25):Math.min(dpr,w<600?2.5:2),fit=Math.sqrt(6.2e6/(w*h_)),r=Math.max(Math.min(dpr,1),Math.min(want,fit)*q);R.setPixelRatio(r);R.setSize(w,h_,false);cam.aspect=w/h_;const k=Math.min(1,900/Math.max(w,h_)*1.4);RT.setSize(Math.round(w*k),Math.round(h_*k));F.material.uniforms.px.value.set(1/w,1/h_);return r},
+  size(w,h_,dpr,q=1){W=w;H=h_;const fine=dpr>=1.5,want=fine?Math.min(dpr,w<600?2.5:2):Math.max(1.25,dpr*1.15),fit=Math.sqrt((fine?5.7e6:4.4e6)/(w*h_)),r=Math.max(Math.min(dpr,1),Math.min(want,fit)*q);R.setPixelRatio(r);R.setSize(w,h_,false);cam.aspect=w/h_;const k=Math.min(1,720/Math.max(w,h_));RT.setSize(Math.round(w*k),Math.round(h_*k));F.material.uniforms.px.value.set(1/w,1/h_);return r},
   // slot: where the object sits on the page {x,y,h}. intro 0..1. fly 0..1 through the lens. grow 0..1 for the print
   draw(o){const isC=o.mode==='c';logo.visible=isC;tower.visible=!isC;const sl=o.slot,f=cl(o.fly||0),e=f*f*(3-2*f),sway=Math.sin(o.t*.00035)*.07;
    const tall=isC?262:300,cy=isC?125:142,D=tall/(sl.h/H)/(2*tf);let ret=null;
@@ -101,6 +105,6 @@ void main(){vec2 u=q.xy/q.w;float d=max(0.,w.z-c.z+34.),k=1.+d*.075;float a=ns(g
     head.position.set((hx*Math.cos(ry)+hz*Math.sin(ry))*60*(1-done),y+done*46,(-hx*Math.sin(ry)+hz*Math.cos(ry))*60*(1-done));rail.position.set(0,y+36+done*46,head.position.z-20);posts.forEach(p=>p.position.z=-6);rail.position.z=mx(head.position.z,0,.5);
     tower.updateMatrixWorld();v.set(0,y,0);halo.position.set(0,y,-70);halo.scale.setScalar(430);halo.material.uniforms.a.value=.6;L1.position.set(0,y+44,70);L1.intensity=2.6e4;L2.position.set(0,y-10,150);L2.intensity=8e3;F.material.uniforms.c.value.set(0,0,0);F.material.uniforms.warm.value=.12;cam.position.set(-60,cy+110,D);cam.lookAt(0,cy-6,0)}
    F.material.uniforms.far.value=D*.9+300;hand.position.set(o.px*620,150-o.py*320,330);hand.intensity=isC?3.6e4*(1-e):3e4;
-   const c=1-(isC?cl(e*1.5):0),ox=(W/2-sl.x)*c,oy=(H/2-sl.y)*c;cam.setViewOffset(W,H,ox,oy,W,H);cam.updateProjectionMatrix();cam.updateMatrixWorld();F.visible=!o.phone&&e<.9;if(F.visible)mirror();R.render(S,cam);
+   const c=1-(isC?cl(e*1.5):0),ox=(W/2-sl.x)*c,oy=(H/2-sl.y)*c;cam.setViewOffset(W,H,ox,oy,W,H);cam.updateProjectionMatrix();cam.updateMatrixWorld();F.visible=!o.phone&&e<.9;if(F.visible&&!lite)mirror();R.render(S,cam);
    if(isC){lens.getWorldPosition(v);const d=v.distanceTo(cam.position),p=v.clone().project(cam);ret={x:(p.x+1)/2*W,y:(1-p.y)/2*H,r:SH.r/Math.sqrt(Math.max(1,d*d-SH.r*SH.r))*H/2/tf}}
    return ret}}}
