@@ -42,7 +42,7 @@ addEventListener('resize',()=>{size();paint(performance.now(),1)});
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=e.clientX/W-.5;my=e.clientY/H-.5}});
 const out=t=>1-Math.pow(1-t,3),lerpC=(a,b,t)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),A=p(a),B=p(b);return`rgb(${A.map((v,i)=>Math.round(mix(v,B[i],t))).join()})`};
 const rect=v=>{if(v.a>=1){if(mob){const h=Math.min(H*.6,W*1.05);return[0,66,W,h]}return[0,0,W,H]}if(mob)return[0,0,W,H];const h=H,w=h*Math.max(v.a,.6);return[Math.min(W-w,W*.9-w),0,w,h]};
-function paint(t,force){const s=(cur-M.show.t)/H,sm=cur>H*.12;hd.classList.toggle('small',sm);if(sm)hd.classList.remove('draw');
+function paint(t,force){const s=(cur-M.show.t)/H,sm=cur>H*.12;hd.classList.toggle('small',sm);if(sm!==paint.sm){paint.sm=sm;if(sm){hd.classList.remove('draw');MI.forEach(m=>m.classList.remove('play'))}}
  const inShow=s<OPEN+N*STEP+.4;let lensAt=null;const intro=calm?1:clamp((t-t0)/2300);
  // which 3D scene is in view
  const pr=(cur-M.pr.t)/H,ct=(cur-M.ct.t)/H;
