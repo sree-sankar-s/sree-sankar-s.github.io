@@ -28,7 +28,7 @@ export function stage(canvas){
  const rim=new DirectionalLight('#dbe8ff',2.2);rim.position.set(420,260,-420);S.add(rim);const hand=new PointLight('#e8f1ff',0,900,2);S.add(hand);
  const FOV=24,cam=new PerspectiveCamera(FOV,1,2,5000),tf=Math.tan(FOV*Math.PI/360),v=new Vector3(),A=new Vector3(),B=new Vector3();let W=1,H=1;
  const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mx=(a,b,t)=>a+(b-a)*t,eo=t=>1-Math.pow(1-t,4),cold=new Color('#000'),hot=new Color('#ff6a00'),plain=new Color('#A9B1B6'),warm=new Color('#ff7a10');
- return{size(w,h_,dpr){W=w;H=h_;R.setPixelRatio(Math.min(dpr,w<800?1.5:1.6));R.setSize(w,h_,false);cam.aspect=w/h_},
+ return{size(w,h_,dpr,q=1){W=w;H=h_;R.setPixelRatio(Math.min(dpr,w<800?1.5:1.6)*q);R.setSize(w,h_,false);cam.aspect=w/h_},
   // slot: where the object sits on the page {x,y,h}. intro 0..1. fly 0..1 through the lens. grow 0..1 for the print
   draw(o){const isC=o.mode==='c';logo.visible=isC;tower.visible=!isC;const sl=o.slot,f=cl(o.fly||0),e=f*f*(3-2*f),sway=Math.sin(o.t*.00035)*.07;
    const tall=isC?262:300,cy=isC?125:142,D=tall/(sl.h/H)/(2*tf);let ret=null;S.fog.near=D+220;S.fog.far=D+1250;F.visible=!o.phone;K.castShadow=!o.phone||!isC;
