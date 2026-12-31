@@ -27,6 +27,8 @@ header.small:not(:hover,:focus-within) .brand{width:326px}header.small:not(:hove
 header.small:not(:hover,:focus-within) nav{flex:0 1 auto;margin-left:auto;gap:clamp(20px,2.6vw,46px)}
 header.small:not(:hover,:focus-within) .mw{font-size:19px;font-weight:450;gap:10px}header.small:not(:hover,:focus-within) .mw svg{width:25px;height:32px;margin-top:-1px}header.small:not(:hover,:focus-within) .mw svg *{stroke-width:3.4}header.small:not(:hover,:focus-within) .mw .wd{padding-top:7px}
 header.small:not(:hover,:focus-within) ul{opacity:0;transform:translateY(-10px);pointer-events:none}header.small:not(:hover,:focus-within) .sun{opacity:0;position:absolute;right:0;pointer-events:none}
+@media (min-width:861px) and (max-width:930px){header:is(:not(.small),:hover,:focus-within) .mw{font-size:18px;gap:7px}header:is(:not(.small),:hover,:focus-within) .mw svg{width:34px;height:auto}header .mi ul{font-size:14px;translate:-15px 0}}
+@media (min-width:861px) and (max-width:1120px){header.small:not(:hover,:focus-within) .brand{width:clamp(210px,24vw,270px)}header.small:not(:hover,:focus-within) nav{gap:clamp(12px,1.9vw,22px)}header.small:not(:hover,:focus-within) .mw{font-size:clamp(16px,1.75vw,18.5px);gap:7px}header.small:not(:hover,:focus-within) .mw svg{width:21px;height:27px}}
 /* ---------- menu, second layer of movement */
 header::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(260px 200px at var(--hx,50%) var(--hy,50%),rgba(255,176,84,.17),transparent 70%);opacity:0;transition:opacity .45s;pointer-events:none}@media(hover:hover){header:hover::before{opacity:1}}
 .mi,.sun{transition:opacity .35s}nav:has(.mi:hover) .mi:not(:hover){opacity:.36}
