@@ -37,6 +37,8 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&hd.classList.contains('menu'
 // ---------- one loop paints everything
 var mob=false;let Q=1,slow=[],W=1,H=1,cur=scrollY,last=0,t0=0,mx=0,my=0,sx=0,sy=0,G=null,on=-1,M={};
 try{G=STAGE.stage($('#c'))}catch(e){root.classList.add('no3')}
+// light and dark: the 3D stage changes with the page (theme.js does the rest)
+const dayNow=()=>{if(G)G.day(root.dataset.theme==='light')};if(root.dataset.theme==='light')dayNow();addEventListener('themechange',()=>{dayNow();paint(performance.now(),1)});
 function size(){W=root.clientWidth;H=innerHeight;mob=W<=860;G&&G.size(W,H,devicePixelRatio,Q);FE.forEach((F,i)=>F.on&&need(i));const o=e=>{const t=topOf(e);return{t,h:e.offsetHeight}};M={show:o(show),ph:o($('#photos')),pr:o($('#prints')),me:o($('#me')),fo:o($('#follow')),ct:o($('#contact'))};const sl=(id,p)=>{const r=$(id).getBoundingClientRect(),q=$(id).closest(p).getBoundingClientRect();return{x:r.left+r.width/2,y:r.top-q.top+r.height/2,h:Math.min(r.height,r.width*1.05)}};M.s1=sl('#s1','.pin');M.s2=sl('#s2','.pin');M.s3=sl('#s3','section');M.rw=RW.map(r=>r.scrollWidth);M.lr=LR.map(r=>({w:r.scrollWidth,t:topOf(r.parentElement)}))}
 addEventListener('resize',()=>{size();paint(performance.now(),1)});
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=e.clientX/W-.5;my=e.clientY/H-.5}});
