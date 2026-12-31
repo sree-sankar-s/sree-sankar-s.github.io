@@ -40,5 +40,7 @@ const POSTS=[
 {u:'https://www.instagram.com/reel/DRIKblIFL-d/',d:'2025-11-16',i:'tree',t:'Watford Christmas Lights Switch On'},
 {u:'https://www.instagram.com/reel/DQjPMwRjWkS/',d:'2025-11-02',i:'concert',t:"A glimpse of Cassiobury's fireworks, music and pure vibes"},
 {u:'https://www.instagram.com/reel/DQfvWp3COSt/',d:'2025-11-01',i:'road',t:'The glow of lights traces stories hidden in the night'}];
+// clean pictures for YouTube videos whose own cover is sideways or black
+const COVERS={fTkjT1ZsQGI:'switchon'};
 const newestFirst=()=>Object.keys(FILMS).sort((a,b)=>FILMS[b].d<FILMS[a].d?-1:1);
 const day=(d,y)=>new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:y?'numeric':undefined,timeZone:'Europe/London'});
