@@ -73,7 +73,9 @@ function paint(t,force){const s=(cur-M.show.t)/H,sm=cur>H*.12;hd.classList.toggl
    FE.forEach((F,j)=>{const show=j===i||(j===i+1&&p>0);F.el.style.visibility=show?'visible':'hidden';if(!show)return;F.el.style.zIndex=j;F.s.forEach((z,k)=>{const d=k%2?1:-1,o=j===i+1?ease(clamp(p*1.7-k*.17)):1;z.style.transform=`translateX(${(1-o)*d*101}%)`;z.style.setProperty('--e',o>0&&o<1?1:0)})});
    const wide=mix(V[i].a>=1?1:0,V[i+1].a>=1?1:0,m);shade.style.opacity=mob?1:mix(.35,1,wide);
    const n=q<.9?-1:p<.3?i:p>.72?i+1:-1;if(n!==on){on=n;CE.forEach((c,j)=>c.classList.toggle('on',j===n))}
-   dot.style.left=f/(N-1)*100+'%';$('#reel').style.opacity=q<.92?0:1;$('#reel').style.visibility=q<.92?'hidden':''}}
+   dot.style.left=f/(N-1)*100+'%';$('#reel').style.opacity=q<.92?0:1;$('#reel').style.visibility=q<.92?'hidden':''}
+  // back at the top: switch the film pictures off too, or the last one stays on screen
+  else{filmsEl.style.clipPath='circle(0)';FE.forEach(F=>F.el.style.visibility='hidden');if(on>=0){on=-1;CE.forEach(c=>c.classList.remove('on'))}}}
  const ph=(cur-M.ph.t)/H;if(ph>-1.1&&ph<M.ph.h/H){const k=clamp((ph+1)/(M.ph.h/H));RW.forEach((r,i)=>{const free=Math.max(0,M.rw[i]-W);r.style.transform=`translateX(${-(i%2?1-k:k)*free}px)`})}
  if(pr>-1){const g=clamp((pr+.25)/2.7,.012,1),L=Math.min(14,Math.floor(g*14)+1);if(cnt.textContent!=L)cnt.textContent=L;const n=pr<-.35?-1:pr<.75?0:pr<2.1?1:2;ST.forEach((e,i)=>e.classList.toggle('on',i===n))}
  const at=pr>-.4&&ct<-.4?'prints':ct>=-.4?'contact':ph>-.4&&pr<=-.4?'photos':s>1.3?'films':'';$$('.mi').forEach(e=>e.classList.toggle('now',e.dataset.s===at))}
