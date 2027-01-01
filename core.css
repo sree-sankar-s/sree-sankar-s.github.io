@@ -2,7 +2,7 @@
 html{-webkit-text-size-adjust:100%;scrollbar-width:none}html::-webkit-scrollbar{display:none}
 .locked{overflow:hidden}
 body{font:400 17px/1.5 var(--f);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:clip}
-img,svg{display:block}a{color:inherit}button,input,textarea{font:inherit;color:inherit}
+img,svg{display:block}a{color:inherit}button,input,textarea,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--foc,var(--acc));outline-offset:3px}
 .skip{position:fixed;left:16px;top:-80px;z-index:99;background:#fff;color:#000;padding:10px 16px}.skip:focus{top:16px}
 dialog{border:0;padding:0;color:var(--d-ink);background:var(--d-bg);width:100vw;height:100dvh;max-width:none;max-height:none;overflow:auto;overscroll-behavior:contain}
@@ -15,7 +15,7 @@ dialog h2{font:var(--d-h);letter-spacing:-.02em;margin:0 0 .5em;max-width:14ch}
 .d-list a{text-decoration:none;display:grid;gap:2px}.d-list img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;margin-bottom:10px;transition:filter .3s}.d-list a:hover span{text-decoration:underline;text-underline-offset:4px}.d-list span{font-weight:600;font-size:19px}.d-list small{font-size:15px;opacity:.75}
 .d-hire p{max-width:46ch;font-size:19px}.d-hire form{margin-top:36px;max-width:760px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
 .d-hire label{display:grid;gap:7px;font-weight:600;font-size:16px}.d-hire .wide{grid-column:1/-1}
-.d-hire input,.d-hire textarea{font-weight:400;font-size:18px;padding:13px 14px;border:2px solid var(--d-ink);background:transparent;border-radius:var(--ri);width:100%;resize:vertical}
+.d-hire :is(input,textarea,select){font-weight:400;font-size:18px;padding:13px 14px;border:2px solid var(--d-ink);background:transparent;border-radius:var(--ri);width:100%;resize:vertical}
 .d-hire .hp{position:absolute;left:-9999px}.d-hire form button{justify-self:start;border:0;cursor:pointer;background:var(--acc);color:var(--acc-ink);font-weight:650;font-size:18px;padding:15px 28px;border-radius:var(--r)}.d-hire .say{align-self:center;font-size:17px}
 @media(max-width:620px){.d-hire form{grid-template-columns:1fr}.d-hire form button{width:100%}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -30,3 +30,5 @@ dialog h2{font:var(--d-h);letter-spacing:-.02em;margin:0 0 .5em;max-width:14ch}
 .thm i{position:absolute;left:4px;top:3.5px;width:18px;height:18px;border-radius:50%;background:#FF9F1C;overflow:hidden;transition:transform .55s cubic-bezier(.2,.75,.15,1),box-shadow .4s}.thm i::after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;left:7px;top:-3px;background:var(--bg);transition:transform .55s cubic-bezier(.2,.75,.15,1)}.thm:hover i{box-shadow:0 0 12px 2px rgba(255,159,28,.6)}
 [data-theme=light] .thm i{transform:translateX(23px)}[data-theme=light] .thm i::after{transform:translate(16px,-14px)}
 .thw{position:fixed;inset:0;z-index:90;pointer-events:none;overflow:hidden}.thw b{position:absolute;left:0;width:100%;height:20.3%;border:solid #FF9F1C;border-width:0 3px}
+/* the optional questions in the enquiry form */
+.d-hire select{appearance:none;cursor:pointer;padding-right:34px!important;background:no-repeat right 6px center/14px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 9'%3E%3Cpath d='m1 1 6 6 6-6' fill='none' stroke='%23FF9F1C' stroke-width='2'/%3E%3C/svg%3E")}.d-hire select option{background:var(--d-bg);color:var(--d-ink)}

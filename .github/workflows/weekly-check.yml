@@ -1,0 +1,46 @@
+name: Weekly check
+
+# Every Monday morning this reads the live website and looks for broken links, missing titles and slow pages.
+# It changes nothing on the website. If something is wrong it opens an issue, and GitHub emails Sree about it.
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - name: Links, titles and descriptions
+        id: links
+        continue-on-error: true
+        run: REPORT=report.md node tools/check.mjs
+      - name: Speed and accessibility on a phone
+        id: speed
+        continue-on-error: true
+        run: |
+          fail=0; echo "" >> report.md; echo "| Page | Speed | Accessibility | Search |" >> report.md; echo "| --- | --- | --- | --- |" >> report.md
+          for p in drone-filming-watford/ films/ films/watford-from-above/ event-filming-watford/; do
+            npx --yes lighthouse@13.9.1 "https://cinedriftstudios.com/$p" --quiet --chrome-flags="--headless=new" --output=json --output-path=lh.json || { echo "| /$p | not measured | | |" >> report.md; continue; }
+            read -r s a o < <(jq -r '[.categories.performance.score,.categories.accessibility.score,.categories.seo.score] | map(.*100|round) | join(" ")' lh.json)
+            echo "| /$p | $s | $a | $o |" >> report.md
+            # speed wobbles from run to run, so only a big drop counts
+            if [ "$s" -lt 70 ] || [ "$a" -lt 95 ] || [ "$o" -lt 95 ]; then fail=1; fi
+          done
+          exit $fail
+      - name: Show the report
+        run: cat report.md | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Open an issue if something needs a look
+        if: steps.links.outcome == 'failure' || steps.speed.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          open=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search 'in:title "Website check"' --json number --jq '.[0].number // empty')
+          if [ -n "$open" ]; then gh issue comment "$open" --repo "$GITHUB_REPOSITORY" --body-file report.md
+          else gh issue create --repo "$GITHUB_REPOSITORY" --title "Website check: something needs a look" --body-file report.md; fi
