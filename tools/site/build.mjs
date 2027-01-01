@@ -16,7 +16,7 @@ const VER = 3;
 // Newsletter sign-up: false = Formspree sends Sree each address. true = cds-letters emails the person to confirm first.
 // Set to true only once the LETTERS_KEY secret is saved in Cloudflare and a test sign-up has worked.
 const CONFIRM = false;
-const PROXY = false; // true once Cloudflare sits in front of the website
+const PROXY = true; // true once Cloudflare sits in front of the website
 const CHANGED = '2027-01-01'; // the last change to the privacy page
 const MAIL = 'cinedriftstudios@gmail.com',
   REPLY = 'I usually reply within two days.',
@@ -85,7 +85,7 @@ const STUDIO = {
   knowsAbout: ['Drone filming', 'Aerial photography', 'Street films', 'Video editing', '3D printing'],
 };
 const hero = (k, root, alt, first) =>
-  `<picture><source media="(orientation:portrait) and (max-width:600px)" type="image/avif" srcset="${root}full/${k}-p.avif"><source media="(orientation:portrait)" type="image/avif" srcset="${root}full/${k}-t.avif"><source type="image/avif" srcset="${root}full/${k}-w.avif 2560w, ${root}full/${k}-x.avif 3840w" sizes="max(100vw,178vh)"><source media="(orientation:portrait)" srcset="${root}img/${k}-p.webp"><img src="${root}img/${k}.webp" alt="${alt}" width="2400" height="1350"${first ? ' fetchpriority="high"' : ''}></picture>`;
+  `<picture><source media="(orientation:portrait) and (max-width:600px)" type="image/avif" srcset="${root}full/${k}-q.avif 1080w, ${root}full/${k}-p.avif 1580w" sizes="max(100vw,57vh)"><source media="(orientation:portrait)" type="image/avif" srcset="${root}full/${k}-t.avif"><source type="image/avif" srcset="${root}full/${k}-w.avif 2560w, ${root}full/${k}-x.avif 3840w" sizes="max(100vw,178vh)"><source media="(orientation:portrait)" srcset="${root}img/${k}-p.webp"><img src="${root}img/${k}.webp" alt="${alt}" width="2400" height="1350"${first ? ' fetchpriority="high"' : ''}></picture>`;
 // what each main picture shows, for Google Images and for anyone who can't see it
 const ALT = {
   lakes: 'Sunset sky reflected in lakes near Watford, seen from a drone',
