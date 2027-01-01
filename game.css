@@ -1,0 +1,18 @@
+/* Where is this? The picture game at /where-is-this/ */
+#game{padding:0 var(--g) clamp(56px,10vh,120px);scroll-margin-top:20px}
+#game [hidden]{display:none!important}
+#play{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,70px);align-items:start;margin-top:clamp(20px,4vh,44px)}
+.view{aspect-ratio:4/3;overflow:hidden;background:#000}.view img{width:100%;height:100%;object-fit:cover;will-change:transform}
+.zoom{display:flex;align-items:center;gap:18px;padding-top:14px;font-size:17px;font-weight:600}.zoom span{white-space:nowrap}
+.zoom input{flex:1;height:44px;margin:0;background:none;accent-color:var(--acc);cursor:ew-resize}
+#count{color:var(--dim);font-size:17px}#clue{font-stretch:100%;letter-spacing:0;font-weight:500;text-wrap:pretty;font-size:clamp(21px,1.8vw,28px);line-height:1.35;margin-top:8px;max-width:30ch;outline:0}
+#choices{display:grid;gap:8px;margin-top:26px}
+#choices button{display:flex;justify-content:space-between;align-items:center;gap:14px;text-align:left;min-height:58px;padding:12px 18px;border:2px solid var(--rule);background:none;font-size:18px;font-weight:600;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+#choices button:hover:enabled{border-color:var(--acc);background:var(--acc);color:var(--acc-ink)}
+#choices button:disabled{cursor:default;color:var(--dim);border-color:var(--line)}#choices span{font-size:15px;font-weight:600}
+#choices .right:disabled{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}#choices .wrong:disabled{border-color:var(--ink);color:var(--ink)}
+#result{margin-top:24px;min-height:0}#result strong{font-size:22px;font-weight:650}#result p{font-size:18px;line-height:1.45;margin-top:6px;max-width:42ch}
+#play .act{margin-top:20px}
+#end{padding:clamp(30px,8vh,90px) 0 0}#score{font-stretch:122%;font-weight:650;letter-spacing:-.03em;font-size:clamp(54px,9vw,140px);line-height:1;outline:0}#verdict{font-size:21px;line-height:1.42;max-width:38ch;margin-top:20px}
+.intro{padding:clamp(30px,6vh,70px) var(--g) 0}.intro p{font-size:21px;line-height:1.42;max-width:46ch;margin-top:18px}
+@media(max-width:860px){#play{grid-template-columns:minmax(0,1fr)}.view{margin:0 calc(var(--g)*-1)}#clue{max-width:none}}
