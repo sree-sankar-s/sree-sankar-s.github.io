@@ -184,7 +184,7 @@ fs.writeFileSync('index.html', home);
 // ---------- every other page
 const shell = (o, body) => {
   const root = o.abs || '../'.repeat(o.p.split('/').length - 1);
-  const css = ['core.css', 'page.css'];
+  const css = ['core.css', 'page.css', ...(o.css || [])];
   fs.mkdirSync(path.dirname(o.f || o.p + 'index.html'), { recursive: true });
   fs.writeFileSync(
     o.f || o.p + 'index.html',
@@ -204,7 +204,7 @@ ${sheets(root, css)}
 ${body(root)}
 </main>
 <footer><p>Cine Drift Studios. Capture. Create. Drift.</p><div><a href="${IG}" target="_blank" rel="noopener">Instagram</a><a href="${SUB}" target="_blank" rel="noopener">YouTube</a><a href="${TT}" target="_blank" rel="noopener">TikTok</a><a href="${FB}" target="_blank" rel="noopener">Facebook</a><a href="${root}films/">All films</a><a href="${root}drone-filming-watford/">Drone filming in Watford</a><a href="${root}event-filming-watford/">Event filming</a><a href="${root}aerial-photos-watford/">Aerial photos</a><a href="mailto:${MAIL}">Email me</a><a href="${root}privacy/">Privacy</a></div></footer>
-<script src="${root}theme.js?v=${VER}"></script><script src="${root}page.js?v=${VER}"></script>
+<script src="${root}theme.js?v=${VER}"></script><script src="${root}page.js?v=${VER}"></script>${(o.js || []).map(f => `<script src="${root}${f}?v=${VER}"></script>`).join('')}
 ${count()}</body>
 </html>
 `,
@@ -493,6 +493,22 @@ ${CONFIRM ? `<h2>When you sign up for emails</h2><p>I keep your email address so
 );
 shell(
   {
+    p: 'where-is-this/',
+    title: 'Where is this? Watford picture puzzle | Cine Drift Studios',
+    desc: 'Four close-ups from films made in and around Watford. Slide to zoom out, pick the place, and see how many you know.',
+    img: 'img/og-railway.jpg',
+    css: ['game.css'],
+    js: ['game.js'],
+  },
+  root => `<section class="intro"><h1>Where is this?</h1><p>Four close-ups from the films. Slide to zoom out, then pick the place. See how many you know.</p></section>
+<section id="game" aria-label="Picture puzzle"><noscript><p>The game needs JavaScript. You can still <a href="${root}films/">watch all nine films</a>.</p></noscript>
+<div id="play"><div><div class="view"><img id="shot" src="${root}img/game/railway-m.webp" alt="A close-up from one of the films" width="1200" height="900" sizes="(max-width:860px) 100vw, 56vw" fetchpriority="high"></div><label class="zoom"><span>Zoom out</span><input id="zoom" type="range" min="0" max="100" value="0" step="1"></label></div>
+<div><p id="count"></p><h2 id="clue" tabindex="-1">Which place is this?</h2><div id="choices" role="group" aria-label="Pick the place"></div><div id="result" role="status"></div><div class="act"><button class="b" id="next" type="button" hidden>Next picture</button><a class="t" id="watch" href="${root}films/" hidden>Watch this film</a></div></div></div>
+<div id="end" hidden><h2 id="score" tabindex="-1">Your score</h2><p id="verdict"></p><div class="act"><button class="b" data-share>Share</button><button class="t" id="again" type="button">Play again</button><a class="t" href="${root}films/">Watch the films</a></div></div></section>
+<section class="ask"><h2>Get the next one by email</h2><p>New films, the stories behind them and an early look at what's next. Only when there's something worth sharing.</p><div class="act"><a class="b" href="${root}#follow">Sign up</a></div></section>`,
+);
+shell(
+  {
     p: '404.html',
     f: '404.html',
     abs: '/',
@@ -515,6 +531,7 @@ const pages = [
   'drone-filming-watford/',
   'event-filming-watford/',
   'aerial-photos-watford/',
+  'where-is-this/',
   'privacy/',
 ];
 const film = p => all.find(k => url(k) === p),
