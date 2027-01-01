@@ -13,11 +13,19 @@ const LAUNCH = process.argv.includes('--launch'),
 process.chdir(ROOT);
 // Change this number when a css or js file changes, so browsers fetch the new one
 const VER = 3;
+// Newsletter sign-up: false = Formspree sends Sree each address. true = cds-letters emails the person to confirm first.
+// Set to true only once the LETTERS_KEY secret is saved in Cloudflare and a test sign-up has worked.
+const CONFIRM = false;
 const PROXY = false; // true once Cloudflare sits in front of the website
 const CHANGED = '2027-01-01'; // the last change to the privacy page
 const MAIL = 'cinedriftstudios@gmail.com',
   REPLY = 'I usually reply within two days.',
   LETTERS = 'https://cds-letters.ssankarsree.workers.dev';
+const SIGNUP = CONFIRM ? LETTERS + '/join' : 'https://formspree.io/f/xrevrgwg',
+  HIDDEN = CONFIRM ? '' : '<input type="hidden" name="_subject" value="Newsletter sign-up - Cine Drift Studios">',
+  SIGNUPNOTE = CONFIRM
+    ? "I'll send one email to check it's you, and every email has an unsubscribe link."
+    : 'Unsubscribe any time.';
 // Visitor counter: put the Cloudflare Web Analytics token between the quotes to switch it on. Empty means off.
 const COUNTER = '0312f8db83da45f69992c71877179b95';
 const count = () =>
@@ -133,7 +141,9 @@ const fill = {
   FB,
   MAIL,
   REPLY,
-  LETTERS,
+  SIGNUP,
+  HIDDEN,
+  SIGNUPNOTE,
   VER,
   SWITCH,
   CAPS: V.map(
@@ -472,11 +482,11 @@ shell(
   },
   root => `<section class="text"><h1>Privacy</h1><p>This website is run by one person: Sree Sankar, trading as Cine Drift Studios, in Watford. I'm the one responsible for your details. You can write to me at <a href="mailto:${MAIL}">${MAIL}</a>.</p>
 <h2>When you send a message</h2><p>I get your name, your email address, what you wrote, and the optional answers if you gave them. I use them only to reply to you and, if we go ahead, to do the work.</p><p>The legal reason is that you asked me to get in touch, either about work you might want from me or because it's in both our interests that I answer. The form is delivered by Formspree, which keeps a copy so the message can reach me.</p><p>If we don't end up working together, I delete your message within 12 months. If we do, I keep what the tax rules ask me to keep, for as long as they ask.</p>
-<h2>When you sign up for emails</h2><p>I keep your email address so I can tell you about new films and prints. The legal reason is your consent: nothing is saved until you press the button in the email that asks you to confirm.</p><p>Every email has an unsubscribe link, and you can also just write to me. I keep your address until you unsubscribe. Resend sends the emails and holds the list. I don't sell it or share it with anyone else.</p>
+${CONFIRM ? `<h2>When you sign up for emails</h2><p>I keep your email address so I can tell you about new films and prints. The legal reason is your consent: nothing is saved until you press the button in the email that asks you to confirm.</p><p>Every email has an unsubscribe link, and you can also just write to me. I keep your address until you unsubscribe. Resend sends the emails and holds the list. I don't sell it or share it with anyone else.</p>` : `<h2>When you sign up for emails</h2><p>I keep your email address so I can tell you about new films and prints. The legal reason is your consent, which you give by signing up.</p><p>You can unsubscribe any time by writing to me. I keep your address until you do. Formspree passes your address to me and keeps a copy. I don't sell it or share it with anyone else.</p>`}
 <h2>When you watch a film</h2><p>Films play through YouTube, using its privacy-enhanced player. On a film page the player loads shortly after the page does, so YouTube sees that you visited, and its own privacy rules apply.</p>
 <h2>Instagram and YouTube posts</h2><p>My latest Instagram posts are saved on this website once a day, so Instagram isn't told that you looked at them. If that copy is ever missing, they come through a service called Behold instead. The list of videos comes from YouTube, and your browser remembers it for 12 hours. Nothing about you is saved with it.</p>
 <h2>Counting visits</h2><p>This website has no adverts. It counts visits with Cloudflare Web Analytics, so I can see how many people come and which pages they like. It uses no cookies, and I can't see who you are. Your browser remembers if you chose light mode, and that stays on your own device.</p><p>${PROXY ? 'The website is hosted on GitHub Pages and protected by Cloudflare. Both keep' : 'The website is hosted on GitHub Pages, which keeps'} basic records, such as internet addresses, to run ${PROXY ? 'their services' : 'its service'} safely. My reason for this is to keep the website working and to know if it's useful.</p>
-<h2>Where your details go</h2><p>Formspree, Resend, GitHub, Cloudflare and Google are American companies, so your details may be handled in the United States. Each of them sets out how it protects them in its own terms.</p>
+<h2>Where your details go</h2><p>Formspree, ${CONFIRM ? 'Resend, ' : ''}GitHub, Cloudflare and Google are American companies, so your details may be handled in the United States. Each of them sets out how it protects them in its own terms.</p>
 <h2>Your right to object</h2><p><strong>You can ask me to stop using your details at any time.</strong> Write to <a href="mailto:${MAIL}">${MAIL}</a> and I'll stop, unless the law says I have to keep them.</p>
 <h2>Your other rights</h2><p>You can ask what I hold about you, ask for a copy, and ask me to correct it, delete it or stop using it for a while. You can take back your consent whenever you like. It's free, and I'll answer within one month.</p><p>If you're not happy with my answer, you can complain to the Information Commissioner's Office at <a href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noopener">ico.org.uk</a>.</p>
 <p class="small">Last changed on ${day(CHANGED, 1)}.</p></section>`,

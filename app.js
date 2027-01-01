@@ -618,7 +618,8 @@ function frame(t) {
   markAt();
   prog.style.transform = `scaleX(${cur > H * 0.12 ? clamp(cur / (root.scrollHeight - H)) : 0})`;
 }
-// ---------- email sign-up. It goes to the small cds-letters program on Cloudflare, which sends an email asking to confirm
+// ---------- email sign-up. Goes to Formspree, or to the cds-letters program (which emails the person to confirm first).
+// Which one is set by CONFIRM in tools/site/build.mjs
 $('#mail').addEventListener('submit', async e => {
   e.preventDefault();
   const f = e.target,
@@ -628,15 +629,23 @@ $('#mail').addEventListener('submit', async e => {
     return;
   }
   s.textContent = 'Sending…';
+  const confirm = f.action.includes('workers.dev');
   try {
-    const r = await fetch(f.action, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: f.email.value, website: f.website.value }),
-    });
+    const r = await fetch(
+      f.action,
+      confirm
+        ? {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email: f.email.value, website: f._gotcha.value }),
+          }
+        : { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } },
+    );
     if (!r.ok) throw r.status;
     f.reset();
-    s.textContent = 'Nearly there. Check your inbox and press the button in my email.';
+    s.textContent = confirm
+      ? 'Nearly there. Check your inbox and press the button in my email.'
+      : "You're on the list.";
   } catch (x) {
     s.textContent =
       x === 429
