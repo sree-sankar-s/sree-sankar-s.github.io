@@ -519,6 +519,13 @@ shell(
   root =>
     `<section class="open">${hero('road', root, '')}<h1>This road doesn't go anywhere</h1><p>The page you were looking for isn't here. The films are.</p><div class="act"><a class="b" href="${root}#films">Watch the films</a><a class="t" href="${root}">Back to the start</a></div></section>`,
 );
+// newsletters anyone can open: each finished letter sits in tools/site/newsletters
+const LETTERS_OUT = fs.readdirSync('tools/site/newsletters').map(f => f.replace('.html', ''));
+for (const n of LETTERS_OUT) {
+  fs.mkdirSync(`newsletter/${n}`, { recursive: true });
+  const t = r(`tools/site/newsletters/${n}.html`).replace('@COUNT@', count());
+  fs.writeFileSync(`newsletter/${n}/index.html`, LAUNCH ? t : t.replace('</title>', '</title><meta name="robots" content="noindex">'));
+}
 // an old address that Google still knows: send people to the About me part of the home page
 fs.writeFileSync(
   'about-us.html',
@@ -532,6 +539,7 @@ const pages = [
   'event-filming-watford/',
   'aerial-photos-watford/',
   'where-is-this/',
+  ...LETTERS_OUT.map(n => `newsletter/${n}/`),
   'privacy/',
 ];
 const film = p => all.find(k => url(k) === p),
